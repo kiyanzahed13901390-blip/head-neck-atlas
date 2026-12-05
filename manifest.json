@@ -1,0 +1,10 @@
+{
+  "name": "Human Head & Neck 3D Anatomy Atlas",
+  "short_name": "Anatomy Atlas",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b121a",
+  "theme_color": "#101923",
+  "description": "Interactive educational head and neck anatomy atlas",
+  "icons": []
+}
