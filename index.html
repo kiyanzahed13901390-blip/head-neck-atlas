@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="اطلس تعاملی سه‌بعدی آناتومی سر و گردن">
+  <title>اطلس سه‌بعدی آناتومی سر و گردن</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A<span>+</span></div>
+      <div><strong data-i18n="brand">اطلس آناتومی</strong><small>HUMAN HEAD & NECK</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="status"><i></i><span data-i18n="demo">نسخه نمایشی تعاملی</span></span>
+      <button class="icon-btn" id="langBtn" title="Language">EN</button>
+      <button class="icon-btn" id="themeBtn" title="Theme">☼</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar panel" id="sidebar">
+      <div class="panel-heading">
+        <div><span class="eyebrow" data-i18n="library">کتابخانه</span><h2 data-i18n="systems">سیستم‌های بدن</h2></div>
+        <button class="close-btn" id="closeSidebar" aria-label="بستن">×</button>
+      </div>
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی ساختار..." data-i18n-placeholder="search"><kbd>/</kbd></label>
+      <div class="system-list" id="systemList"></div>
+      <div class="sidebar-foot"><span class="dot"></span><span data-i18n="localdata">داده‌های نمونه در همین دستگاه</span></div>
+    </aside>
+
+    <section class="viewer-column">
+      <div class="viewer-toolbar">
+        <button class="toolbar-btn mobile-menu" id="openSidebar">☰ <span data-i18n="catalog">فهرست</span></button>
+        <div class="breadcrumbs"><span data-i18n="atlas">اطلس</span><b>/</b><span id="crumbCurrent" data-i18n="overview">نمای کلی</span></div>
+        <div class="view-actions">
+          <button class="toolbar-btn" id="resetView" title="بازنشانی دوربین">↺ <span data-i18n="reset">بازنشانی</span></button>
+          <button class="toolbar-btn" id="labelsBtn">◉ <span data-i18n="labels">برچسب‌ها</span></button>
+          <button class="toolbar-btn" id="fullscreenBtn">⛶</button>
+        </div>
+      </div>
+      <div class="viewer-wrap" id="viewerWrap">
+        <div id="canvasHost"></div>
+        <div class="viewer-vignette"></div>
+        <div class="view-label"><span class="live-dot"></span><span data-i18n="interactive">نمای سه‌بعدی تعاملی</span><small>WEBGL · 3D</small></div>
+        <div class="orientation">
+          <button data-view="front">ANT</button><button data-view="left">L</button><button data-view="right">R</button><button data-view="back">POST</button>
+        </div>
+        <div class="viewer-bottom">
+          <div class="hint"><span>↔</span><span data-i18n="drag">برای چرخش بکشید · اسکرول برای بزرگ‌نمایی</span></div>
+          <div class="zoom-controls"><button id="zoomOut">−</button><button id="zoomIn">+</button></div>
+        </div>
+        <div class="loading-note" id="loadingNote">در حال آماده‌سازی صحنه سه‌بعدی…</div>
+      </div>
+      <div class="quick-stats">
+        <div><span class="stat-icon">◈</span><span><b id="visibleCount">۰</b><small data-i18n="visible">ساختار قابل نمایش</small></span></div>
+        <div><span class="stat-icon">⌖</span><span><b id="selectedName">—</b><small data-i18n="selected">ساختار انتخاب‌شده</small></span></div>
+        <div><span class="stat-icon">◎</span><span><b data-i18n="qualityAuto">خودکار</b><small data-i18n="quality">کیفیت گرافیکی</small></span></div>
+      </div>
+    </section>
+
+    <aside class="details panel" id="detailsPanel">
+      <div class="details-top"><span class="eyebrow" data-i18n="inspector">بازرس ساختار</span><button class="close-btn" id="closeDetails">×</button></div>
+      <div class="detail-hero">
+        <div class="structure-symbol" id="structureSymbol">✧</div>
+        <div><span class="eyebrow" id="detailSystem">ANATOMY</span><h1 id="detailName">سر و گردن</h1><p id="detailLatin">Human head and neck</p></div>
+      </div>
+      <div class="validation"><span class="validation-dot"></span><span data-i18n="sampleStatus">محتوای نمونه · نیازمند بازبینی علمی</span></div>
+      <div class="detail-tabs"><button class="active" data-tab="overview" data-i18n="description">معرفی</button><button data-tab="relations" data-i18n="relations">روابط</button><button data-tab="source" data-i18n="sources">منابع</button></div>
+      <div class="detail-content" id="detailContent"></div>
+      <div class="detail-actions"><button class="primary-btn" id="focusBtn">◎ <span data-i18n="focus">تمرکز روی ساختار</span></button><button class="secondary-btn" id="hideBtn" data-i18n="hide">پنهان‌کردن</button></div>
+    </aside>
+  </main>
+  <footer class="footer"><span>© Human Head & Neck 3D Anatomy Atlas</span><span data-i18n="disclaimer">ابزار آموزشی؛ نه جایگزین تشخیص یا درمان پزشکی</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
