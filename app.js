@@ -59,6 +59,13 @@
     return out;
   }
 
+  // Gzip decompression is lossless: original mesh vertices, normals and indices are preserved.
+  async function decompressGzip(bytes) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Please update your browser to load compressed atlas data.');
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+
   async function fetchAtlas(base) {
     const r = await fetch(base + 'index.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('No atlas at ' + base);
@@ -72,7 +79,8 @@
     const pieces = await Promise.all(parts.map(async (p) => {
       const res = await fetch(base + p.file, { cache: 'no-cache' });
       if (!res.ok) throw new Error('Atlas mesh file is missing: ' + p.file);
-      return readBody(res, tick);
+      const compressed = await readBody(res, tick);
+      return decompressGzip(compressed);
     }));
     let bin;
     if (pieces.length === 1) bin = pieces[0].buffer.byteLength === pieces[0].length ? pieces[0].buffer : pieces[0].slice().buffer;
