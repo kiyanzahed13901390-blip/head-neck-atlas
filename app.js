@@ -75,6 +75,7 @@ function resize(){const w=$('#viewerWrap').clientWidth,h=$('#viewerWrap').client
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}window.addEventListener('resize',resize);resize();animate();
 $('#loadingNote').textContent=lang==='fa'?'مدل نمایشی آماده است':'Demo model ready';
 buildSystems();setVisible();pick('skull');
+requestAnimationFrame(()=>{if(window.__atlasLoaderDone)window.__atlasLoaderDone();});
 $('#searchInput').addEventListener('input',search);
 document.querySelectorAll('.detail-tabs button').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;renderDetails()});
 $('#resetView').onclick=()=>{camera.position.set(0,1.15,9.3);controls.target.set(0,.15,0);controls.update()};
