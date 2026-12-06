@@ -1,0 +1,74 @@
+name: Build real 3D anatomy atlas
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/**'
+      - 'index.html'
+      - 'app.js'
+      - 'style.css'
+      - 'geometry.js'
+      - 'atlas.js'
+      - 'bodyModel.js'
+      - 'procedural.js'
+      - 'gl.js'
+      - 'wiki.js'
+      - 'mat4.js'
+      - 'brand.js'
+      - 'NOTICE.md'
+      - 'ANATOMY-SOURCES.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anatomy-atlas-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out this website repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Get the open-source anatomy engine
+        run: |
+          git clone --depth 1 https://github.com/CognitionLabSNUC/open-anatomy-atlas.git /tmp/open-anatomy-atlas
+
+      - name: Download and build detailed Z-Anatomy data
+        working-directory: /tmp/open-anatomy-atlas
+        run: |
+          node tools/fetch-data.js --source zanatomy
+
+      - name: Build a static website containing the actual 3D anatomy meshes
+        working-directory: /tmp/open-anatomy-atlas
+        run: |
+          node tools/build-site.js --out site --atlases zanatomy --default zanatomy --part-mb 90
+          cp NOTICE.md "$GITHUB_WORKSPACE/NOTICE.md"
+          cp -a site/. "$GITHUB_WORKSPACE/"
+
+      - name: Publish generated atlas files to the main branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No generated changes to publish."
+          else
+            git commit -m "Publish detailed Z-Anatomy atlas [skip ci]"
+            git push origin HEAD:main
+          fi
