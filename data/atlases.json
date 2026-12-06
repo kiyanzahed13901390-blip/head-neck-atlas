@@ -1,0 +1,23 @@
+{
+ "generated": "2026-12-06T09:50:08.789Z",
+ "default": "zanatomy",
+ "atlases": [
+  {
+   "id": "zanatomy",
+   "title": "Z-Anatomy",
+   "summary": "BodyParts3D completed by the Z-Anatomy project: both sides, ligaments, lymphatics, brain nuclei, Latin names and definitions. Non-commercial use only, because of the inner ear and kidney models (a commercial-safe build leaves those out).",
+   "license": "CC BY-NC-SA 4.0 (non-commercial: includes inner ear and kidney models)",
+   "attribution": "Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D © The Database Center for Life Science",
+   "name": "Z-Anatomy",
+   "version": "8ca3b74",
+   "counts": {
+    "elements": 2827,
+    "concepts": 3707,
+    "triangles": 10399530,
+    "vertices": 5508215,
+    "mirrored": 0
+   },
+   "size": "214 MB"
+  }
+ ]
+}
