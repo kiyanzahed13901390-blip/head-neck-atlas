@@ -58,6 +58,38 @@ jobs:
           cp NOTICE.md "$GITHUB_WORKSPACE/NOTICE.md"
           cp -a site/. "$GITHUB_WORKSPACE/"
 
+      - name: Losslessly compress published mesh data
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { gzipSync } = require('node:zlib');
+          const dir = path.join('data', 'zanatomy');
+          const indexPath = path.join(dir, 'index.json');
+          const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+          for (const part of index.parts) {
+            const source = path.join(dir, part.file);
+            const raw = fs.readFileSync(source);
+            const zipped = gzipSync(raw, { level: 9 });
+            fs.writeFileSync(source + '.gz', zipped);
+            fs.unlinkSync(source);
+            part.uncompressedSize = raw.length;
+            part.file += '.gz';
+            part.size = zipped.length;
+            console.log(part.file + ': ' + (raw.length / 1048576).toFixed(1) + ' MB -> ' + (zipped.length / 1048576).toFixed(1) + ' MB');
+          }
+          fs.writeFileSync(indexPath, JSON.stringify(index));
+          const manifestPath = path.join('data', 'atlases.json');
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+          for (const atlas of manifest.atlases) {
+            if (atlas.id === 'zanatomy') {
+              const bytes = index.parts.reduce((sum, part) => sum + part.size, 0);
+              atlas.size = (bytes / 1048576).toFixed(0) + ' MB (lossless gzip)';
+            }
+          }
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
+          NODE
+
       - name: Publish generated atlas files to the main branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
