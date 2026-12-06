@@ -11,8 +11,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
+<div id="startupLoader" class="startup-loader" role="status" aria-live="polite">
+  <div class="loader-card">
+    <div class="loader-brand"><span class="loader-mark">A+</span><div><strong>اطلس سه‌بعدی سر و گردن</strong><small>HUMAN HEAD &amp; NECK ANATOMY</small></div></div>
+    <div class="loader-visual"><div class="loader-orbit orbit-one"></div><div class="loader-orbit orbit-two"></div><div class="loader-core">✧</div></div>
+    <h2 id="loaderTitle">در حال بارگذاری اطلس...</h2>
+    <p id="loaderMessage">در حال دریافت فایل‌ها و آماده‌سازی محیط سه‌بعدی</p>
+    <div class="loader-track"><div id="loaderBar" class="loader-bar"></div></div>
+    <div class="loader-metrics"><span id="loaderPercent">۰٪</span><span id="loaderBytes">۰ MB دریافت‌شده</span></div>
+    <div class="loader-total" id="loaderTotal">حجم کل: در حال محاسبه...</div>
+    <div class="loader-foot">لطفاً تا پایان آماده‌سازی، صفحه را نبندید</div>
+  </div>
+</div>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
@@ -82,6 +95,9 @@
   <footer class="footer"><span>© Human Head & Neck 3D Anatomy Atlas</span><span data-i18n="disclaimer">ابزار آموزشی؛ نه جایگزین تشخیص یا درمان پزشکی</span></footer>
 </div>
 <div class="toast" id="toast"></div>
+<script>
+(()=>{const $=id=>document.getElementById(id);let received=0,total=0,finished=0,resourceCount=0;const seen=new Set();const fmt=n=>{if(!n)return "۰ B";const v=n/1048576;return v>=1?v.toFixed(2)+" MB":(n/1024).toFixed(0)+" KB"};const update=()=>{const pct=total>0?Math.min(96,Math.round(received/total*100)):Math.min(88,8+finished*9);$("loaderBar").style.width=pct+"%";$("loaderPercent").textContent=new Intl.NumberFormat("fa-IR").format(pct)+"٪";$("loaderBytes").textContent=fmt(received)+" دریافت‌شده";$("loaderTotal").textContent=total>0?"حجم کل فایل‌های قابل‌اندازه‌گیری: "+fmt(total):"حجم کل: سرور هنوز اندازه فایل‌ها را اعلام نکرده است"};const add=e=>{if(!e||seen.has(e.name)||!e.name||e.name.startsWith("data:"))return;seen.add(e.name);resourceCount++;const size=e.encodedBodySize||e.transferSize||0;if(size){total+=size;received+=size;finished++}update()};try{new PerformanceObserver(list=>list.getEntries().forEach(add)).observe({type:"resource",buffered:true})}catch(e){}performance.getEntriesByType("resource").forEach(add);window.addEventListener("load",()=>{setTimeout(()=>{performance.getEntriesByType("resource").forEach(add);$("loaderMessage").textContent="فایل‌های صفحه دریافت شدند؛ در انتظار آماده‌سازی مدل سه‌بعدی...";update()},250)});window.__atlasLoaderDone=()=>{$("loaderBar").style.width="100%";$("loaderPercent").textContent="۱۰۰٪";$("loaderMessage").textContent="اطلس با موفقیت آماده شد";$("loaderTotal").textContent=total>0?"حجم کل دریافت‌شده: "+fmt(received):"بارگذاری اولیه تکمیل شد";setTimeout(()=>{$("startupLoader").classList.add("loader-hidden");setTimeout(()=>$("startupLoader")?.remove(),700)},450)};window.addEventListener("error",e=>{if(e.target&&e.target.tagName==="SCRIPT"){$("loaderTitle").textContent="بارگذاری کامل نشد";$("loaderMessage").textContent="ارتباط یا دریافت یکی از فایل‌ها با مشکل روبه‌رو شد. اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.";$("loaderTotal").textContent="خطا در دریافت فایل‌های موردنیاز"}} ,true);})();
+</script>
 <script type="module" src="./app.js"></script>
 </body>
 </html>
