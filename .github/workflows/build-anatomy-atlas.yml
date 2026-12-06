@@ -64,25 +64,25 @@ jobs:
           const fs = require('node:fs');
           const file = 'app.js';
           let app = fs.readFileSync(file, 'utf8');
-          const close = '    return out;\\n  }\\n\\n  async function fetchAtlas(base) {';
-          const replacement = `    return out;
-  }
-
-  // Gzip decompression is lossless: original mesh vertices, normals and indices are preserved.
-  async function decompressGzip(bytes) {
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('This browser does not support compressed atlas data. Please update Chrome or use a recent browser.');
-    }
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
-  }
-
-  async function fetchAtlas(base) {`;
+          const close = ['    return out;', '  }', '', '  async function fetchAtlas(base) {'].join('\n');
+          const replacement = [
+            '    return out;',
+            '  }',
+            '',
+            '  // Gzip decompression is lossless: original mesh vertices, normals and indices are preserved.',
+            '  async function decompressGzip(bytes) {',
+            "    if (typeof DecompressionStream === 'undefined') throw new Error('Please update your browser to load compressed atlas data.');",
+            "    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));",
+            '    return new Uint8Array(await new Response(stream).arrayBuffer());',
+            '  }',
+            '',
+            '  async function fetchAtlas(base) {'
+          ].join('\n');
           if (!app.includes(close)) throw new Error('Could not find app.js loading insertion point');
           app = app.replace(close, replacement);
           const oldFetch = '      return readBody(res, tick);';
           if (!app.includes(oldFetch)) throw new Error('Could not find mesh download code');
-          app = app.replace(oldFetch, '      const compressed = await readBody(res, tick);\\n      return decompressGzip(compressed);');
+          app = app.replace(oldFetch, ['      const compressed = await readBody(res, tick);', '      return decompressGzip(compressed);'].join('\n'));
           fs.writeFileSync(file, app);
           NODE
 
