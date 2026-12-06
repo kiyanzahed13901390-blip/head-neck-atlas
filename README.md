@@ -1,26 +1,27 @@
-# Human Head & Neck 3D Anatomy Atlas
+# اطلس سه‌بعدی آناتومی سر و گردن
 
-A responsive, bilingual (Persian/English) Web App prototype built with HTML, CSS, JavaScript and Three.js.
+این مخزن اکنون در حال تبدیل از نمونهٔ شماتیک به اطلس مبتنی بر داده‌های واقعی آناتومی است.
 
-## Run locally
-Because this project uses JavaScript modules and a service worker, serve it over HTTP (not `file://`):
-- VS Code: install Live Server and open `index.html`
-- Or run `python -m http.server 8000` in this folder, then visit http://localhost:8000
+## موتور سه‌بعدی و داده‌ها
+- موتور نمایش: Open Anatomy Atlas (متن‌باز، مبتنی بر WebGL).
+- دادهٔ آناتومی: Z-Anatomy، مشتق از BodyParts3D و منابع آناتومیکی همکار.
+- مدل‌ها به‌صورت مش‌های مستقل سه‌بعدی با نام‌ها و شناسه‌های آناتومیکی بارگذاری می‌شوند؛ این‌ها کره و استوانه‌های دست‌ساز نسخهٔ قبلی نیستند.
+- قابلیت‌های موتور: چرخش و بزرگ‌نمایی، انتخاب ساختار، جست‌وجو، جداسازی و مخفی‌کردن، لایه‌های استخوانی/عضلانی/عصبی/عروقی، برش‌های محوری و کرونال و ساژیتال، و آزمون آموزشی.
 
-## Publish on GitHub Pages
-1. Upload the contents of this folder to a GitHub repository.
-2. Open Settings → Pages.
-3. Select Deploy from a branch, choose `main` and `/ (root)`.
-4. Save and open the published HTTPS address.
+## انتشار خودکار
+فایل `.github/workflows/build-anatomy-atlas.yml` با GitHub Actions:
+1. کد موتور متن‌باز را دریافت می‌کند.
+2. دادهٔ کامل Z-Anatomy را دانلود و به قالب مناسب وب تبدیل می‌کند.
+3. فایل‌های مدل سه‌بعدی را به بخش‌های کمتر از محدودیت ۱۰۰ مگابایتی GitHub تقسیم می‌کند.
+4. خروجی استاتیک را در شاخهٔ `main` منتشر می‌کند تا GitHub Pages آن را نمایش دهد.
 
-## Important scientific limitation
-This is a functional interface and interaction prototype. The 3D anatomy is a simplified schematic proxy built from primitive geometries, not a validated anatomical model. Structure descriptions are starter educational text and require expert review. Replace the proxy meshes with appropriately licensed, validated GLB assets and map each mesh to stable structure IDs before presenting this as a scientific atlas. Verify every asset's license and attribution.
+برای اجرای دستی: مخزن را در GitHub باز کن، وارد زبانهٔ **Actions** شو، گردش‌کار **Build real 3D anatomy atlas** را انتخاب کن و **Run workflow** را بزن. اجرای اول ممکن است چند دقیقه زمان ببرد، چون داده‌های واقعی باید دریافت و پردازش شوند.
 
-## Current prototype features
-- Responsive desktop/tablet/mobile layout
-- Persian/English UI toggle and RTL/LTR switching
-- Three.js 3D scene, orbit, zoom, pan, preset views
-- Search, system filtering, structure selection and detail tabs
-- Visibility toggles, focus, fullscreen, light/dark theme
-- Basic PWA manifest and service-worker cache for app shell
-- No server, account, cloud sync, or complete offline 3D assets
+## منابع و مجوزها
+- موتور: [Open Anatomy Atlas](https://github.com/CognitionLabSNUC/open-anatomy-atlas) — مجوز MIT.
+- داده‌ها و مدل‌ها: [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) و منابع وابسته؛ مجوز و انتساب هر مجموعه در فایل `NOTICE.md` ثبت شده است.
+- نسخهٔ کامل Z-Anatomy شامل اجزایی با مجوز **CC BY-NC-SA 4.0** است؛ بنابراین این انتشار برای استفادهٔ آموزشی و غیرتجاری در نظر گرفته شده است. بازنشر تجاری نیازمند جایگزینی اجزای غیرتجاری و رعایت مجوزهای مربوط است.
+
+## محدودیت علمی
+این اطلس برای آموزش و مطالعه است، نه تشخیص یا درمان. دقت مدل‌های منبع باید با منابع مرجع و نظر متخصص آناتومی بررسی شود؛ «مدل واقعی» به معنی تضمین بی‌خطایی پزشکی نیست.
+
