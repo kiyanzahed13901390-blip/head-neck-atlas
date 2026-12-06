@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T09:50:08.789Z",
+ "generated": "2026-12-06T09:56:32.727Z",
  "default": "zanatomy",
  "atlases": [
   {
@@ -17,7 +17,7 @@
     "vertices": 5508215,
     "mirrored": 0
    },
-   "size": "214 MB"
+   "size": "110 MB (lossless gzip)"
   }
  ]
 }
